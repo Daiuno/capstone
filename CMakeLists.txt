@@ -11,11 +11,9 @@ if(POLICY CMP0042)
 endif(POLICY CMP0042)
 
 if (POLICY CMP0048)
-  # use old policy to honor version set using VERSION_* variables to preserve backwards
-  # compatibility. change OLD to NEW when minimum cmake version is updated to 3.* and
-  # set VERSION using project(capstone VERSION 4.0.0).
-  # http://www.cmake.org/cmake/help/v3.0/policy/CMP0048.html
-  cmake_policy (SET CMP0048 OLD)
+  # CMake 4 no longer accepts CMP0048 OLD. VERSION_* below still set the
+  # capstone version; project() already ran without a VERSION argument.
+  cmake_policy(SET CMP0048 NEW)
 endif()
 
 # to configure the options specify them in in the command line or change them in the cmake UI.
